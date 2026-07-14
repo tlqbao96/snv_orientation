@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#063889">
+  <meta name="description" content="Trang thông tin sinh hoạt đầu khóa: lịch học, quy định, thiết bị, kiểm tra và hồ sơ dự thi.">
+  <title>Sinh hoạt đầu khóa | CFL - Đại học Cần Thơ</title>
+  <link rel="icon" type="image/png" href="logo-35.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3.5 9h17M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7.5 13h3v3h-3zM13.5 13h3v3h-3z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-4 2.2-6 5.5-6s5.1 2 5.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M15 14c3.5-.5 5.2 1.3 5.5 4.5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 18 3.5 21V6L9 3l6 3 5.5-3v15L15 21l-6-3Z"/><path d="M9 3v15M15 6v15"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M6 11.5V18h12v-6.5M9 18v-4h6v4M3 21h18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.2 3.5 5.4 5.1c-.8.5-1.1 1.5-.8 2.4 2 5.7 6.4 10.1 12.1 12.1.9.3 1.9 0 2.4-.8l1.5-2.8-4.2-2-1.3 1.7c-2.9-1.3-5.5-3.9-6.8-6.8L10 7.6l-1.8-4.1Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2.5 19h19M8 19l1-4h6l1 4"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 5h4M11 18h2"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1v-5ZM20 14h-3v6h2a1 1 0 0 0 1-1v-5Z"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="6" width="17" height="12" rx="2"/><path d="M20 10h1.5v4H20M11 8l-3 5h4l-2 3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 12h8M8 16h6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17.5h.01"/></symbol>
+    <symbol id="i-zalo" viewBox="0 0 24 24"><path d="M5 5h14a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-5 3v-3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/><path d="M7 10h4l-4 4h4M13 10v4M13 14h3M18 10v4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="Về đầu trang">
+        <span class="brand-logos" aria-hidden="true">
+          <img src="logo-ctu.png" alt="">
+          <img src="logo-35.png" alt="">
+        </span>
+        <span class="brand-text">
+          <strong>Sinh hoạt đầu khóa</strong>
+          <small>Trung tâm Ngoại ngữ · Đại học Cần Thơ</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a href="#course">Khóa học</a>
+        <a href="#schedule">Lịch học</a>
+        <a href="#assessment">Kiểm tra</a>
+        <a href="#documents">Hồ sơ</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="font-tools" aria-label="Điều chỉnh cỡ chữ">
+          <button type="button" data-font="down" aria-label="Giảm cỡ chữ">A−</button>
+          <button type="button" data-font="reset" aria-label="Khôi phục cỡ chữ">A</button>
+          <button type="button" data-font="up" aria-label="Tăng cỡ chữ">A+</button>
+        </div>
+        <button class="icon-button print-button" type="button" id="printPage" aria-label="In trang">
+          <svg><use href="#i-print"></use></svg>
+        </button>
+        <button class="icon-button menu-button" type="button" id="menuButton" aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+          <svg><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-orb hero-orb-one"></div>
+      <div class="hero-orb hero-orb-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span></span> Chào mừng học viên</span>
+          <h1>Thông tin<br><em>sinh hoạt đầu khóa</em></h1>
+          <p class="hero-lead">Tổng hợp lịch học, quy định, thiết bị cần chuẩn bị, các mốc kiểm tra và hướng dẫn hồ sơ dự thi.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#course">Xem thông tin khóa học <svg><use href="#i-arrow"></use></svg></a>
+            <a class="button button-ghost" href="#documents">Hướng dẫn hồ sơ</a>
+          </div>
+          <div class="hero-message">
+            <span>HỌC ĐỀU</span><i></i><span>LUYỆN ĐÚNG</span><i></i><span>THI ĐẠT</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="logo-showcase">
+            <div class="logo-disc logo-disc-main"><img src="logo-35.png" alt="Biểu trưng 35 năm Trung tâm Ngoại ngữ Đại học Cần Thơ"></div>
+            <div class="logo-disc logo-disc-small"><img src="logo-ctu.png" alt="Logo Trung tâm Ngoại ngữ Đại học Cần Thơ"></div>
+          </div>
+          <div class="countdown-card" aria-live="polite">
+            <span class="countdown-label">Đếm ngược đến khai giảng</span>
+            <div class="countdown" id="countdown">
+              <div><strong id="days">00</strong><span>Ngày</span></div>
+              <div><strong id="hours">00</strong><span>Giờ</span></div>
+              <div><strong id="minutes">00</strong><span>Phút</span></div>
+              <div><strong id="seconds">00</strong><span>Giây</span></div>
+            </div>
+            <p id="countdownNote">08:00 · Thứ Bảy, 18/7/2026</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="section section-course" id="course">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-number">01</span>
+          <div>
+            <span class="section-kicker">Thông tin khóa học</span>
+            <h2>Nắm rõ thông tin ngay từ đầu</h2>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card info-card-featured reveal">
+            <span class="card-icon"><svg><use href="#i-calendar"></use></svg></span>
+            <p>Khai giảng</p>
+            <h3>18/7/2026</h3>
+            <span>Thứ Bảy</span>
+          </article>
+          <article class="info-card reveal">
+            <span class="card-icon"><svg><use href="#i-book"></use></svg></span>
+            <p>Thời lượng</p>
+            <h3>192 tiết</h3>
+            <span>Chương trình toàn khóa</span>
+          </article>
+          <article class="info-card reveal">
+            <span class="card-icon"><svg><use href="#i-users"></use></svg></span>
+            <p>Số buổi</p>
+            <h3>48 buổi</h3>
+            <span>Học trực tiếp theo lịch</span>
+          </article>
+          <article class="info-card info-card-wide reveal">
+            <span class="card-icon"><svg><use href="#i-map"></use></svg></span>
+            <div>
+              <p>Địa điểm học</p>
+              <h3>Phòng 301, Khu 3, Đại học Cần Thơ</h3>
+              <span>Số 1 đường Lý Tự Trọng</span>
+            </div>
+            <button class="text-button" type="button" id="copyAddress"><svg><use href="#i-copy"></use></svg> Sao chép địa chỉ</button>
+          </article>
+          <article class="info-card reveal">
+            <span class="card-icon"><svg><use href="#i-school"></use></svg></span>
+            <p>Hình thức học</p>
+            <h3>Trực tiếp</h3>
+            <span>Theo lịch học cố định</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="schedule">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-number">02</span>
+          <div>
+            <span class="section-kicker">Lịch học</span>
+            <h2>Ba khung giờ học cuối tuần</h2>
+          </div>
+        </div>
+
+        <div class="schedule-layout">
+          <div class="schedule-list">
+            <article class="schedule-card reveal">
+              <div class="day-badge"><span>Thứ</span><strong>7</strong></div>
+              <div><p>Buổi sáng</p><h3>08:00 – 11:00</h3></div>
+              <svg><use href="#i-clock"></use></svg>
+            </article>
+            <article class="schedule-card reveal">
+              <div class="day-badge"><span>Thứ</span><strong>7</strong></div>
+              <div><p>Buổi chiều</p><h3>13:30 – 16:30</h3></div>
+              <svg><use href="#i-clock"></use></svg>
+            </article>
+            <article class="schedule-card reveal">
+              <div class="day-badge sunday"><span>Chủ</span><strong>Nhật</strong></div>
+              <div><p>Buổi sáng</p><h3>08:00 – 11:00</h3></div>
+              <svg><use href="#i-clock"></use></svg>
+            </article>
+          </div>
+
+          <aside class="notice-card reveal">
+            <span class="notice-icon"><svg><use href="#i-alert"></use></svg></span>
+            <span class="notice-label">Lưu ý quan trọng</span>
+            <h3>Đi học đúng giờ và theo dõi thông báo</h3>
+            <ul class="clean-list">
+              <li><svg><use href="#i-check"></use></svg>Học viên cần đi học đúng giờ.</li>
+              <li><svg><use href="#i-check"></use></svg>Mọi thay đổi về lịch học sẽ được thông báo qua nhóm Zalo của lớp.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-number">03</span>
+          <div>
+            <span class="section-kicker">Quy định học tập</span>
+            <h2>Chủ động, nghiêm túc và trách nhiệm</h2>
+          </div>
+        </div>
+
+        <div class="rule-grid">
+          <article class="rule-card reveal"><span>01</span><h3>Đầy đủ và đúng giờ</h3><p>Tham gia học đầy đủ, đúng giờ.</p></article>
+          <article class="rule-card reveal"><span>02</span><h3>Báo vắng trước</h3><p>Báo trước khi vắng học vì công tác hoặc lý do cá nhân với Anh Hưng.</p></article>
+          <article class="rule-card reveal"><span>03</span><h3>Hoàn thành nhiệm vụ</h3><p>Hoàn thành bài tập và nhiệm vụ tự học.</p></article>
+          <article class="rule-card reveal"><span>04</span><h3>Tích cực luyện tập</h3><p>Tích cực tham gia các hoạt động luyện tập.</p></article>
+          <article class="rule-card reveal"><span>05</span><h3>Chuẩn bị thiết bị</h3><p>Mang theo thiết bị học tập khi được yêu cầu.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-equipment" id="equipment">
+      <div class="container equipment-grid">
+        <div class="equipment-copy reveal">
+          <span class="section-number light">04</span>
+          <span class="section-kicker light">Thiết bị cần chuẩn bị</span>
+          <h2>Sẵn sàng cho mọi hoạt động học tập</h2>
+          <p>Học viên chủ động sạc đầy pin, kiểm tra kết nối và mang thiết bị theo yêu cầu của giáo viên.</p>
+          <div class="equipment-items">
+            <div><svg><use href="#i-mobile"></use></svg><span>Điện thoại thông minh</span></div>
+            <div><svg><use href="#i-laptop"></use></svg><span>Máy tính xách tay</span></div>
+            <div><svg><use href="#i-headphones"></use></svg><span>Tai nghe</span></div>
+            <div><svg><use href="#i-battery"></use></svg><span>Bộ sạc thiết bị</span></div>
+          </div>
+        </div>
+
+        <div class="purpose-panel reveal">
+          <span class="purpose-title">Mục đích sử dụng</span>
+          <ol>
+            <li><span>01</span><div><strong>Làm bài luyện tập</strong><p>Thực hiện hoạt động trên nền tảng học tập.</p></div></li>
+            <li><span>02</span><div><strong>Nghe audio</strong><p>Luyện nghe chủ động và tập trung.</p></div></li>
+            <li><span>03</span><div><strong>Thực hành thi trên máy</strong><p>Làm quen giao diện và thao tác thi.</p></div></li>
+            <li><span>04</span><div><strong>Truy cập tài liệu học tập</strong><p>Xem tài liệu, bài tập và thông báo của lớp.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="assessment">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-number">05</span>
+          <div>
+            <span class="section-kicker">Kiểm tra và thi mô phỏng</span>
+            <h2>Các mốc chính cần ghi nhớ</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date"><strong>02</strong><span>Tháng 8<br>2026</span></div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content"><span class="timeline-tag">Mốc 01</span><h3>Thu hồ sơ dự thi và Kiểm tra 1</h3><p>Học viên hoàn thiện hồ sơ và tham gia bài kiểm tra đầu tiên.</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date"><strong>23</strong><span>Tháng 8<br>2026</span></div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content"><span class="timeline-tag">Mốc 02</span><h3>Kiểm tra 2</h3><p>Đánh giá tiến độ và điều chỉnh kế hoạch ôn luyện.</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date"><strong>04</strong><span>Tháng 10<br>2026</span></div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content"><span class="timeline-tag">Mốc 03</span><h3>Thi mô phỏng lần 1</h3><p>Thực hành đầy đủ các kỹ năng theo cấu trúc bài thi.</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date"><strong>08</strong><span>Tháng 11<br>2026</span></div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content"><span class="timeline-tag">Mốc 04</span><h3>Thi mô phỏng lần 2</h3><p>Rà soát chiến lược và mức độ sẵn sàng trước kỳ thi.</p></div>
+          </article>
+          <article class="timeline-item timeline-final reveal">
+            <div class="timeline-date"><strong>27</strong><span>Tháng 11<br>2026</span></div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content"><span class="timeline-tag">Dự kiến</span><h3>Mốc thi dự kiến</h3><p>Ngày thi chính thức sẽ được thông báo qua kênh thông tin của lớp.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="documents">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-number">06</span>
+          <div>
+            <span class="section-kicker">Hồ sơ dự thi</span>
+            <h2>Chuẩn bị đầy đủ trước ngày 02/8/2026</h2>
+          </div>
+        </div>
+
+        <div class="documents-layout">
+          <div class="checklist-card reveal">
+            <div class="checklist-heading">
+              <span><svg><use href="#i-file"></use></svg></span>
+              <div><p>Danh mục hồ sơ</p><h3>Học viên cần chuẩn bị</h3></div>
+            </div>
+            <ul class="document-list">
+              <li><span><svg><use href="#i-check"></use></svg></span><div><strong>Phiếu đăng ký dự thi theo mẫu</strong><p>Điền đầy đủ và chính xác các thông tin.</p></div></li>
+              <li><span><svg><use href="#i-check"></use></svg></span><div><strong>02 ảnh 4 × 6 cm</strong><p>Ảnh chụp không quá 6 tháng.</p></div></li>
+              <li><span><svg><use href="#i-check"></use></svg></span><div><strong>01 bản photocopy Căn cước/CCCD</strong></div></li>
+              <li><span><svg><use href="#i-check"></use></svg></span><div><strong>Bản photocopy thẻ xác nhận đối tượng</strong><p>Thẻ học sinh, sinh viên, học viên sau đại học, công chức hoặc viên chức của Trường Đại học Cần Thơ, nếu có.</p></div></li>
+              <li><span><svg><use href="#i-check"></use></svg></span><div><strong>Mang theo bản chính để đối chiếu</strong></div></li>
+            </ul>
+          </div>
+
+          <aside class="download-card reveal">
+            <span class="download-icon"><svg><use href="#i-download"></use></svg></span>
+            <span class="download-label">Biểu mẫu chính thức</span>
+            <h3>Tải phiếu đăng ký dự thi</h3>
+            <p>Truy cập trang biểu mẫu của Trung tâm Ngoại ngữ, Đại học Cần Thơ.</p>
+            <a class="button button-accent" href="https://cfla.ctu.edu.vn/bieu-mau" target="_blank" rel="noopener noreferrer">Mở trang biểu mẫu <svg><use href="#i-arrow"></use></svg></a>
+            <small>cfla.ctu.edu.vn/bieu-mau</small>
+          </aside>
+        </div>
+
+        <div class="submission-notes reveal">
+          <div class="submission-heading"><span><svg><use href="#i-alert"></use></svg></span><div><p>Lưu ý khi nộp hồ sơ</p><h3>Kiểm tra kỹ trước khi nộp</h3></div></div>
+          <div class="note-grid">
+            <div><strong>01</strong><p>Kiểm tra chính xác họ tên, ngày sinh và số CCCD.</p></div>
+            <div><strong>02</strong><p>Ghi đúng số điện thoại và địa chỉ email.</p></div>
+            <div><strong>03</strong><p>Nộp hồ sơ đúng thời hạn.</p></div>
+            <div><strong>04</strong><p>Hồ sơ thiếu hoặc sai thông tin có thể không được tiếp nhận.</p></div>
+            <div><strong>05</strong><p>Theo dõi thông báo chính thức về ngày thi, ca thi và địa điểm thi.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-number">07</span>
+          <div>
+            <span class="section-kicker">Kênh thông tin lớp</span>
+            <h2>Liên hệ đúng đầu mối để được hỗ trợ</h2>
+          </div>
+        </div>
+
+        <div class="channel-banner reveal">
+          <span><svg><use href="#i-zalo"></use></svg></span>
+          <div><p>Kênh thông tin chính</p><h3>Nhóm Zalo của lớp</h3><small>Mọi thay đổi về lịch học và thông báo quan trọng sẽ được cập nhật tại đây.</small></div>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <div class="contact-top"><span class="contact-role">Phía Sở Nội vụ</span><span class="contact-avatar">H</span></div>
+            <p>Quy chế, chuyên cần</p>
+            <h3>Anh Hưng</h3>
+            <a href="tel:0977111417"><svg><use href="#i-phone"></use></svg>0977 111 417</a>
+          </article>
+          <article class="contact-card reveal">
+            <div class="contact-top"><span class="contact-role">Phía CFL</span><span class="contact-avatar">B</span></div>
+            <p>Nội dung học tập</p>
+            <h3>Bảo</h3>
+            <a href="tel:0567755990"><svg><use href="#i-phone"></use></svg>0567 755 990</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="container closing-inner reveal">
+        <div class="closing-logos">
+          <img src="logo-ctu.png" alt="Logo Trung tâm Ngoại ngữ Đại học Cần Thơ">
+          <img src="logo-35.png" alt="Biểu trưng 35 năm Trung tâm Ngoại ngữ Đại học Cần Thơ">
+        </div>
+        <p>Thông điệp đầu khóa</p>
+        <h2>HỌC ĐỀU <span>·</span> LUYỆN ĐÚNG <span>·</span> THI ĐẠT</h2>
+        <a class="button button-light" href="#hero">Xem lại từ đầu <svg><use href="#i-arrow"></use></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Trung tâm Ngoại ngữ · Đại học Cần Thơ</p>
+      <p>Thông tin sinh hoạt đầu khóa · Khai giảng 18/7/2026</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" id="backToTop" aria-label="Về đầu trang">
+    <svg><use href="#i-chevron"></use></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Đã sao chép địa chỉ.</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
